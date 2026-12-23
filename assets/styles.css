@@ -282,3 +282,7 @@ code, pre { font-family: var(--mono); font-size: 0.9em; }
   .site-header, .site-footer, .docs-nav, .pager, .skip-link, .docs-menu-link { display: none; }
   .docs-layout { display: block; }
 }
+
+.policy { padding-block: 3rem 4.5rem; }
+
+.policy > h1 + p { margin-top: 1.25rem; }

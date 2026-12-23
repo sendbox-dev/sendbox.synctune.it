@@ -44,7 +44,7 @@ export function footer(directory) {
   return `<footer class="site-footer">
   <div class="wrap footer-inner">
     <p>SendBox and SendBox Fleet are open source under the Apache License 2.0, made by <a href="https://open.synctune.it">Synctune Open</a>.</p>
-    <p>No cookies or analytics. <a href="${site.repository}">Website source</a> · <a href="${relative(directory, "contribute/")}">Contribute</a></p>
+    <p><a href="${relative(directory, "privacy/")}">Privacy and cookies</a> · <a href="${site.repository}">Website source</a> · <a href="${relative(directory, "contribute/")}">Contribute</a></p>
   </div>
 </footer>`;
 }

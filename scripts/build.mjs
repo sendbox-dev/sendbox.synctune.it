@@ -14,6 +14,7 @@ import { readVendor } from "./vendor.mjs";
 export const handwritten = [
   { file: "index.html", directory: "" },
   { file: "contribute/index.html", directory: "contribute/" },
+  { file: "privacy/index.html", directory: "privacy/" },
 ];
 
 // Directories and files the build owns completely. Anything else in them is removed.
@@ -90,7 +91,7 @@ export async function buildSite(root) {
   for (const { file, directory } of handwritten) {
     files.set(file, refreshRegions(await readFile(join(root, file), "utf8"), directory, file));
   }
-  paths.push("contribute/");
+  paths.push("contribute/", "privacy/");
   files.set("sitemap.xml", sitemap(paths));
   return files;
 }
