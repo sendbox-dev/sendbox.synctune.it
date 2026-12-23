@@ -43,8 +43,8 @@ export function header(directory) {
 export function footer(directory) {
   return `<footer class="site-footer">
   <div class="wrap footer-inner">
-    <p>SendBox and SendBox Fleet are open source under the Apache License 2.0, built in the open by <a href="https://open.synctune.it">Synctune Open</a>.</p>
-    <p>This site sets no cookies and loads no scripts, analytics or third-party resources. <a href="${site.repository}">Website source</a> · <a href="${relative(directory, "contribute/")}">Contribute</a></p>
+    <p>SendBox and SendBox Fleet are open source under the Apache License 2.0, made by <a href="https://open.synctune.it">Synctune Open</a>.</p>
+    <p>No cookies or analytics. <a href="${site.repository}">Website source</a> · <a href="${relative(directory, "contribute/")}">Contribute</a></p>
   </div>
 </footer>`;
 }
@@ -94,8 +94,7 @@ ${groups.join("\n")}
 
 function sourceLinks(project, record, upstream) {
   const repo = `https://github.com/${project.repo}`;
-  const short = record.commit.slice(0, 7);
-  return { repo, short, blob: `${repo}/blob/${record.commit}/${upstream}`, commit: `${repo}/commit/${record.commit}`, edit: `${repo}/edit/main/${upstream}` };
+  return { repo, blob: `${repo}/blob/${record.commit}/${upstream}`, edit: `${repo}/edit/main/${upstream}` };
 }
 
 export function docPage({ project, page, record, rendered, previous, next }) {
@@ -138,7 +137,7 @@ ${tocHtml}
 ${rendered.html}
 </article>
 <aside class="source-note" aria-label="Page source">
-<p>Published from <a href="${links.blob}"><code>${escapeHtml(page.upstream)}</code></a> in <a href="${links.repo}">${project.repo}</a> at commit <a href="${links.commit}"><code>${links.short}</code></a>. To change this page, <a href="${links.edit}">edit it in ${project.repo}</a>; the site picks it up on the next sync.</p>
+<p><a href="${links.blob}">View source</a> or <a href="${links.edit}">edit this page</a> on GitHub.</p>
 </aside>
 ${pager.length ? `<nav class="pager" aria-label="Previous and next page">\n${pager.join("\n")}\n</nav>` : ""}
 </main>
@@ -186,7 +185,6 @@ ${header(directory)}
 </section>
 <div class="wrap docs-index">
 ${groups.join("\n")}
-<p class="source-note">These pages are published unchanged from <a href="${links.repo}">${project.repo}</a> at commit <a href="${links.commit}"><code>${links.short}</code></a> (${record.committed.slice(0, 10)}). Links to files that aren't published here open on GitHub at that commit.</p>
 </div>
 </main>
 ${footer(directory)}
