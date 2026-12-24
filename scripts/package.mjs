@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // Everything else (vendor/, scripts/, tests/, docs/, README.md, workflow files) stays unpublished.
-export const published = ["index.html", "404.html", "robots.txt", "sitemap.xml", "CNAME", ".nojekyll", "assets", "sendbox", "fleet", "contribute"];
+export const published = ["index.html", "404.html", "robots.txt", "sitemap.xml", "CNAME", ".nojekyll", "assets", "sendbox", "fleet", "contribute", "privacy"];
 
 export async function packageSite(root, output) {
   await rm(output, { recursive: true, force: true });
