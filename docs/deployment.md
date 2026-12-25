@@ -65,6 +65,9 @@ counts toward Let's Encrypt's rate limits.
 Only the files listed in `scripts/package.mjs` are published. `vendor/`,
 `scripts/`, `tests/`, `docs/`, the README and workflow files are not.
 
+Pull requests and pushes that change only Markdown skip the workflow, because the
+published pages are the committed HTML.
+
 Redeploy manually with **Actions > Website > Run workflow** on `main`. Newer
 pushes to a pull request cancel its older runs; production deployments are
 serialized without canceling one in progress.
